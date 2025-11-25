@@ -1,0 +1,393 @@
+/* ASSISTANT PAGE STYLES */
+.assistant-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #eef2ff, #ffffff, #faf5ff);
+  padding: 3rem 1.5rem;
+  position: relative;
+}
+
+/* Back to Home Button - Top Right */
+.back-home-btn {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  animation: slideInRight 0.5s ease-out;
+}
+
+.back-home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+}
+
+.back-home-btn:active {
+  transform: translateY(0);
+}
+
+.back-home-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.back-home-btn:hover svg {
+  transform: scale(1.1);
+}
+
+.assistant-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Header */
+.assistant-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.assistant-header h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 1rem;
+  animation: slideDown 0.6s ease-out;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: #6b7280;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Main Card */
+.assistant-card {
+  background: white;
+  border-radius: 2rem;
+  padding: 3rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  animation: slideUp 0.6s ease-out;
+  transition: box-shadow 0.3s ease;
+}
+
+.assistant-card:hover {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Display Box */
+.display-box {
+  background: linear-gradient(to bottom right, #dbeafe, #ede9fe);
+  border-radius: 1.5rem;
+  padding: 3rem;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.display-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+}
+
+.display-text {
+  font-size: 1.5rem;
+  color: #1f2937;
+  text-align: center;
+  font-weight: 500;
+  animation: textGlow 2s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Response Box */
+.response-box {
+  background: linear-gradient(to bottom right, #d1fae5, #a7f3d0);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 2px solid #6ee7b7;
+  animation: fadeInUp 0.5s ease-out;
+  transition: all 0.3s ease;
+}
+
+.response-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.response-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.response-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.response-text {
+  font-size: 1.25rem;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+/* Microphone Section */
+.mic-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.mic-btn {
+  position: relative;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(to bottom right, #3b82f6, #8b5cf6);
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mic-btn:hover {
+  transform: scale(1.1);
+}
+
+.mic-btn.active {
+  background: linear-gradient(to bottom right, #ef4444, #ec4899);
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.mic-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mic-btn.disabled:hover {
+  transform: scale(1);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.mic-icon {
+  width: 4rem;
+  height: 4rem;
+  color: white;
+  stroke-width: 2.5;
+  transition: all 0.3s ease;
+}
+
+.mic-icon.pulse {
+  animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+}
+
+.ping-circle {
+  position: absolute;
+  bottom: -0.5rem;
+  right: -0.5rem;
+  width: 2rem;
+  height: 2rem;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.mic-status {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #4b5563;
+  animation: fadeIn 0.5s ease-out;
+  transition: all 0.3s ease;
+}
+
+/* Back Button */
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 auto;
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0.5rem 1rem;
+}
+
+.back-btn:hover {
+  color: #2563eb;
+  transform: translateX(-5px);
+}
+
+/* KEYFRAME ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .back-home-btn {
+    top: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .assistant-header h1 {
+    font-size: 2rem;
+  }
+  
+  .assistant-card {
+    padding: 2rem;
+  }
+  
+  .display-box {
+    padding: 2rem;
+  }
+  
+  .display-text {
+    font-size: 1.25rem;
+  }
+  
+  .response-text {
+    font-size: 1rem;
+  }
+  
+  .mic-btn {
+    width: 6rem;
+    height: 6rem;
+  }
+  
+  .mic-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .back-home-btn {
+    position: static;
+    margin: 0 auto 2rem;
+    display: flex;
+    width: fit-content;
+  }
+  
+  .assistant-container {
+    padding: 1.5rem 1rem;
+  }
+  
+  .assistant-header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+}
